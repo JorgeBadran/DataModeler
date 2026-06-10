@@ -1,0 +1,22 @@
+import type { Config } from 'jest';
+
+const config: Config = {
+  preset: 'jest-preset-angular',
+  setupFilesAfterFramework: ['<rootDir>/src/test-setup.ts'],
+  testEnvironment: 'jsdom',
+  testMatch: ['**/src/**/*.spec.ts'],
+  globals: {
+    'ts-jest': {
+      tsconfig: '<rootDir>/tsconfig.spec.json',
+      stringifyContentPathRegex: /\.html$/,
+    },
+  },
+  collectCoverageFrom: [
+    'src/app/**/*.ts',
+    '!src/app/**/*.spec.ts',
+    '!src/app/**/*.routes.ts',
+    '!src/app/app.config.ts',
+  ],
+};
+
+export default config;
